@@ -1,0 +1,299 @@
+<!--
+  ==========================================================================
+  header.html - Standalone Semantic Multi-Tool Header Component
+  reusable across static HTML pages (e.g., footer-only privacy policies).
+  
+  HOW TO USE:
+  Include this HTML inside your <body> tag on every page.
+  Ensure style.css and theme.js/main.js are correctly hyperlinked.
+  ==========================================================================
+-->
+<header class="site-header" id="site-header">
+  <div class="header-container">
+    
+    <!-- Site Name / Logo -->
+    <a href="index.html" class="brand-link" aria-label="FreePrompt Home">
+      <div class="brand-logo-icon">
+        <!-- Reusable Sparkle Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l-.813-5.096L3 15l5.096-.813L9 9l.813 5.187L15 15l-5.187.904z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.071 4.929a10 10 0 00-14.142 0M12 3v2" />
+        </svg>
+      </div>
+      <span class="brand-text">Every<span>Tool</span></span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      
+      <!-- Interactive Mega Menu Trigger -->
+      <div class="nav-item-dropdown" id="tools-dropdown-wrapper">
+        <button 
+          id="tools-menu-btn" 
+          class="nav-link" 
+          aria-haspopup="true" 
+          aria-expanded="false" 
+          aria-controls="mega-menu-content"
+        >
+          Tools
+          <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+
+        <!-- Tools Mega Menu -->
+        <div class="mega-menu" id="mega-menu-content" role="region" aria-label="Tools Directory">
+          
+          <!-- Column 1: Text Tools -->
+          <div class="mega-column">
+            <div class="mega-title-wrapper">
+              <span class="mega-column-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                </svg>
+              </span>
+              <span class="mega-column-title">Text Tools</span>
+            </div>
+            <ul class="mega-tool-list">
+              <li><a href="#" class="mega-tool-link">Word Counter</a></li>
+              <li><a href="#" class="mega-tool-link">Meta Tag Generator</a></li>
+              <li><a href="#" class="mega-tool-link">Case Converter</a></li>
+              <li><a href="#" class="mega-tool-link">Paragraph Rewriter</a></li>
+              <li><a href="#" class="mega-tool-link">Keyword Density</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Calculators -->
+          <div class="mega-column">
+            <div class="mega-title-wrapper">
+              <span class="mega-column-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-3-1.5H1.5m14-14.5a3 3 0 11-6 0 3 3 0 016 0zm-3 1.5H1.5" />
+                  <rect x="3" y="11" width="18" height="10" rx="2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="mega-column-title">Calculators</span>
+            </div>
+            <ul class="mega-tool-list">
+              <li><a href="#" class="mega-tool-link">BMI Calculator</a></li>
+              <li><a href="#" class="mega-tool-link">EMI Loan Calculator</a></li>
+              <li><a href="#" class="mega-tool-link">Age Calculator</a></li>
+              <li><a href="#" class="mega-tool-link">Percentage Calc</a></li>
+              <li><a href="#" class="mega-tool-link">Salary Calculator</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Converters -->
+          <div class="mega-column">
+            <div class="mega-title-wrapper">
+              <span class="mega-column-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+              </span>
+              <span class="mega-column-title">Converters</span>
+            </div>
+            <ul class="mega-tool-list">
+              <li><a href="#" class="mega-tool-link">Unit Converter</a></li>
+              <li><a href="#" class="mega-tool-link">Currency Converter</a></li>
+              <li><a href="#" class="mega-tool-link">PDF to JPG</a></li>
+              <li><a href="#" class="mega-tool-link">Time Zone Converter</a></li>
+              <li><a href="#" class="mega-tool-link">Text to Speech</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Image Tools -->
+          <div class="mega-column">
+            <div class="mega-title-wrapper">
+              <span class="mega-column-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+              </span>
+              <span class="mega-column-title">Image Tools</span>
+            </div>
+            <ul class="mega-tool-list">
+              <li><a href="#" class="mega-tool-link">Background Remover</a></li>
+              <li><a href="#" class="mega-tool-link">Image Resizer</a></li>
+              <li><a href="#" class="mega-tool-link">AI Image Generator</a></li>
+              <li><a href="#" class="mega-tool-link">Face Swap Tool</a></li>
+              <li><a href="#" class="mega-tool-link">Old Photo Restore</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 5: Dev & Generators -->
+          <div class="mega-column">
+            <div class="mega-title-wrapper">
+              <span class="mega-column-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                </svg>
+              </span>
+              <span class="mega-column-title">Dev & Generators</span>
+            </div>
+            <ul class="mega-tool-list">
+              <li><a href="#" class="mega-tool-link">JSON Formatter</a></li>
+              <li><a href="#" class="mega-tool-link">HTML Minifier</a></li>
+              <li><a href="#" class="mega-tool-link">CSS Minifier</a></li>
+              <li><a href="#" class="mega-tool-link">Password Generator</a></li>
+              <li><a href="#" class="mega-tool-link">Color Picker</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <a href="#" class="nav-link">About Us</a>
+      <a href="#" class="nav-link">Contact Us</a>
+    </nav>
+
+    <!-- Header Actions (Light/Dark mode & Mobile Trigger) -->
+    <div class="header-actions">
+      
+      <!-- Functional Light/Dark Mode Button (Sun/Moon Toggle) -->
+      <button 
+        id="theme-toggle-btn" 
+        class="action-btn theme-toggle" 
+        aria-label="Toggle visual color theme" 
+        title="Toggle Light/Dark Theme"
+      >
+        <!-- Sun Icon (shown in dark theme) -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m12-9h-2.25C19.43 12 3 12 3 12m18 0H3m14.485-7.071l-1.591 1.591m-10.12 10.12l-1.591 1.591m15.657 0l-1.591-1.591M6.343 6.343L4.752 4.752M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" />
+        </svg>
+        <!-- Moon Icon (shown in light theme) -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+        </svg>
+      </button>
+
+      <!-- Hamburger Menu Button (Mobile viewports only) -->
+      <button 
+        id="mobile-menu-btn" 
+        class="action-btn mobile-menu-trigger" 
+        aria-label="Toggle site navigation" 
+        aria-expanded="false" 
+        aria-controls="mobile-nav-drawer"
+      >
+        <!-- Menu Icon -->
+        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <!-- Close (X) Icon -->
+        <svg class="x-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu (Collapses under header on mobile viewports) -->
+  <nav class="mobile-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li>
+        <a href="index.html" class="mobile-nav-link">Home</a>
+      </li>
+      <li>
+        <!-- Accordion trigger for mobile Tools -->
+        <button 
+          id="mobile-tools-trigger" 
+          class="mobile-nav-link" 
+          aria-expanded="false" 
+          aria-controls="mobile-accordion-tools"
+        >
+          Tools Catalog
+          <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        
+        <!-- Accordion expandable content -->
+        <div class="mobile-accordion-content" id="mobile-accordion-tools">
+          
+          <!-- Category 1 -->
+          <div class="mobile-category-column">
+            <div class="mobile-category-header">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+              </svg>
+              Text Tools
+            </div>
+            <ul class="mobile-tool-sublist">
+              <li><a href="#" class="mobile-tool-link">Word Counter</a></li>
+              <li><a href="#" class="mobile-tool-link">Meta Tag Generator</a></li>
+              <li><a href="#" class="mobile-tool-link">Case Converter</a></li>
+            </ul>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="mobile-category-column">
+            <div class="mobile-category-header">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-3-1.5H1.5m14-14.5a3 3 0 11-6 0 3 3 0 016 0zm-3 1.5H1.5" />
+                <rect x="3" y="11" width="18" height="10" rx="2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Calculators
+            </div>
+            <ul class="mobile-tool-sublist">
+              <li><a href="#" class="mobile-tool-link">BMI Calculator</a></li>
+              <li><a href="#" class="mobile-tool-link">EMI Loan Calculator</a></li>
+              <li><a href="#" class="mobile-tool-link">Age Calculator</a></li>
+            </ul>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="mobile-category-column">
+            <div class="mobile-category-header">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              Converters
+            </div>
+            <ul class="mobile-tool-sublist">
+              <li><a href="#" class="mobile-tool-link">Unit Converter</a></li>
+              <li><a href="#" class="mobile-tool-link">Currency Converter</a></li>
+              <li><a href="#" class="mobile-tool-link">PDF to JPG</a></li>
+            </ul>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="mobile-category-column">
+            <div class="mobile-category-header">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              Image Tools
+            </div>
+            <ul class="mobile-tool-sublist">
+              <li><a href="#" class="mobile-tool-link">Background Remover</a></li>
+              <li><a href="#" class="mobile-tool-link">Image Resizer</a></li>
+            </ul>
+          </div>
+
+          <!-- Category 5 -->
+          <div class="mobile-category-column">
+            <div class="mobile-category-header">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+              </svg>
+              Dev & Generators
+            </div>
+            <ul class="mobile-tool-sublist">
+              <li><a href="#" class="mobile-tool-link">JSON Formatter</a></li>
+              <li><a href="#" class="mobile-tool-link">HTML Minifier</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+      <li>
+        <a href="#" class="mobile-nav-link">About Us</a>
+      </li>
+      <li>
+        <a href="#" class="mobile-nav-link">Contact Us</a>
+      </li>
+    </ul>
+  </nav>
+</header>

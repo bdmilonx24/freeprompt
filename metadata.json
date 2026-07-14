@@ -1,0 +1,6 @@
+{
+  "name": "FreePrompt",
+  "description": "Premium AI prompt library, productivity tools, and developer utilities. 100% Free, Privacy-first, and Optimized for efficiency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

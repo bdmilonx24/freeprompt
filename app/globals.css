@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f9fa;
+  --foreground: #1e293b;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Custom transitions and scrollbars */
+button, input, select, textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* === Glassmorphism UI upgrade === */
+
+/* Target the body for the background radial gradient */
+.dark body {
+  background: radial-gradient(circle at 20% 20%, #2a1e5c 0%, #0a0a1a 45%, #05050f 100%) !important;
+  color: #c8c5e0 !important;
+  background-attachment: fixed !important;
+}
+html:not(.dark) body {
+  background: radial-gradient(circle at 20% 20%, #e0e7ff 0%, #f8fafc 45%, #ffffff 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Two large soft-blurred color blobs */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: #7c3aed;
+}
+body::after {
+  bottom: -10%;
+  right: -10%;
+  width: 40vw;
+  height: 40vw;
+  background: #2dd4bf;
+}
+
+/* Reset backgrounds on containers that might conflict */
+main > section:first-of-type {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Header Floating Island */
+header.sticky {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 9999px !important;
+  margin: 16px auto !important;
+  max-width: 1200px !important;
+  width: calc(100% - 32px) !important;
+  top: 16px !important;
+}
+
+html:not(.dark) header.sticky {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05) !important;
+}
+
+header.sticky > div {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+/* Logo icon */
+header a[href="/"] > div:first-child {
+  width: 34px !important;
+  height: 34px !important;
+  background: linear-gradient(135deg, #7c3aed, #2dd4bf) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* Nav links */
+header nav a, header nav button {
+  font-size: 14px !important;
+  transition: all 0.2s ease !important;
+}
+.dark header nav a, .dark header nav button {
+  color: #c8c5e0 !important;
+}
+.dark header nav a:hover, .dark header nav button:hover {
+  color: #ffffff !important;
+}
+html:not(.dark) header nav a, html:not(.dark) header nav button {
+  color: #4b5563 !important;
+}
+html:not(.dark) header nav a:hover, html:not(.dark) header nav button:hover {
+  color: #000000 !important;
+}
+
+/* Dark/light toggle */
+header .flex.items-center.gap-2 > button:not(.md\:hidden) {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+header .flex.items-center.gap-2 > button:not(.md\:hidden):hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+html:not(.dark) header .flex.items-center.gap-2 > button:not(.md\:hidden) {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+html:not(.dark) header .flex.items-center.gap-2 > button:not(.md\:hidden):hover {
+  background: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Hero section badges */
+main > section:first-of-type span.inline-flex.rounded-full {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #c8c5e0 !important;
+}
+html:not(.dark) main > section:first-of-type span.inline-flex.rounded-full {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: #4f46e5 !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Hero H1 */
+main > section:first-of-type h1 {
+  font-size: 56px !important;
+  font-weight: 700 !important;
+}
+.dark main > section:first-of-type h1 {
+  color: #ffffff !important;
+}
+
+/* Hero gradient text */
+main > section:first-of-type h1 span {
+  background: linear-gradient(135deg, #a78bfa, #2dd4bf) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* Hero subheading */
+main > section:first-of-type p.max-w-xl {
+  max-width: 520px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+.dark main > section:first-of-type p.max-w-xl {
+  color: #b3b0cc !important;
+}
+
+/* Search bar */
+main > section:first-of-type .max-w-2xl > div {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+main > section:first-of-type .max-w-2xl > div > div {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 9999px !important;
+}
+html:not(.dark) main > section:first-of-type .max-w-2xl > div > div {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark main > section:first-of-type .max-w-2xl input {
+  color: #ffffff !important;
+}
+.dark main > section:first-of-type .max-w-2xl input::placeholder {
+  color: #b3b0cc !important;
+  text-align: left !important;
+}
+
+/* Cards (tool cards / feature cards / SEO panels) */
+a.group.relative.rounded-2xl,
+main section aside > div,
+main section > div.rounded-3xl.border-2 {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+html:not(.dark) a.group.relative.rounded-2xl,
+html:not(.dark) main section aside > div,
+html:not(.dark) main section > div.rounded-3xl.border-2 {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+a.group.relative.rounded-2xl:hover,
+main section aside > div:hover,
+main section > div.rounded-3xl.border-2:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(167, 139, 250, 0.5) !important;
+}
+
+/* Card icon container */
+a.group.relative.rounded-2xl > div > div > div:first-child {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  background: rgba(167, 139, 250, 0.15) !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.dark a.group.relative.rounded-2xl > div > div > div:first-child,
+.dark a.group.relative.rounded-2xl > div > div > div:first-child svg {
+  color: #a78bfa !important;
+}
+html:not(.dark) a.group.relative.rounded-2xl > div > div > div:first-child {
+  background: rgba(124, 58, 237, 0.1) !important;
+}
+html:not(.dark) a.group.relative.rounded-2xl > div > div > div:first-child svg {
+  color: #7c3aed !important;
+}
+
+/* Interactive elements */
+a, button, input {
+  transition: all 0.2s ease !important;
+}
+

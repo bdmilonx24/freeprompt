@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Header Component & Demo - FreePrompt</title>
+  
+  <!-- Core Theme Detection (Instant, prevents Flash of Unstyled Content) -->
+  <script src="theme.js"></script>
+  
+  <!-- Font Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Layout Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Demo Specific Styling */
+    .demo-showcase {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    .intro-section {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .intro-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+    
+    .intro-desc {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    
+    .tabs-container {
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    
+    .tabs-header {
+      display: flex;
+      background-color: var(--bg-active);
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+    
+    .tab-btn {
+      padding: 1rem 1.5rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      outline: none;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .tab-btn:hover, .tab-btn:focus-visible {
+      color: var(--color-primary);
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+    
+    .tab-btn.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      background-color: var(--bg-dropdown);
+    }
+    
+    .tab-content {
+      display: none;
+      padding: 1.5rem;
+      position: relative;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8125rem;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      max-height: 500px;
+      white-space: pre;
+      line-height: 1.6;
+    }
+    
+    .copy-btn {
+      position: absolute;
+      top: 2.25rem;
+      right: 2.25rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 0.5rem 0.875rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      outline: none;
+      transition: all 150ms ease;
+    }
+    
+    .copy-btn:hover {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .feature-card {
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: left;
+    }
+    
+    .feature-icon {
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+    }
+    
+    .feature-icon svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    
+    .feature-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+    
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER REUSABLE MARKUP ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      
+      <!-- Site Name / Logo -->
+      <a href="index.html" class="brand-link" aria-label="FreePrompt Home">
+        <div class="brand-logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l-.813-5.096L3 15l5.096-.813L9 9l.813 5.187L15 15l-5.187.904z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.071 4.929a10 10 0 00-14.142 0M12 3v2" />
+          </svg>
+        </div>
+        <span class="brand-text">Every<span>Tool</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        
+        <!-- Interactive Mega Menu Trigger -->
+        <div class="nav-item-dropdown" id="tools-dropdown-wrapper">
+          <button 
+            id="tools-menu-btn" 
+            class="nav-link" 
+            aria-haspopup="true" 
+            aria-expanded="false" 
+            aria-controls="mega-menu-content"
+          >
+            Tools
+            <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          <!-- Tools Mega Menu -->
+          <div class="mega-menu" id="mega-menu-content" role="region" aria-label="Tools Directory">
+            
+            <!-- Column 1: Text Tools -->
+            <div class="mega-column">
+              <div class="mega-title-wrapper">
+                <span class="mega-column-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                  </svg>
+                </span>
+                <span class="mega-column-title">Text Tools</span>
+              </div>
+              <ul class="mega-tool-list">
+                <li><a href="#" class="mega-tool-link">Word Counter</a></li>
+                <li><a href="#" class="mega-tool-link">Meta Tag Generator</a></li>
+                <li><a href="#" class="mega-tool-link">Case Converter</a></li>
+                <li><a href="#" class="mega-tool-link">Paragraph Rewriter</a></li>
+                <li><a href="#" class="mega-tool-link">Keyword Density</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 2: Calculators -->
+            <div class="mega-column">
+              <div class="mega-title-wrapper">
+                <span class="mega-column-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-3-1.5H1.5m14-14.5a3 3 0 11-6 0 3 3 0 016 0zm-3 1.5H1.5" />
+                    <rect x="3" y="11" width="18" height="10" rx="2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="mega-column-title">Calculators</span>
+              </div>
+              <ul class="mega-tool-list">
+                <li><a href="#" class="mega-tool-link">BMI Calculator</a></li>
+                <li><a href="#" class="mega-tool-link">EMI Loan Calculator</a></li>
+                <li><a href="#" class="mega-tool-link">Age Calculator</a></li>
+                <li><a href="#" class="mega-tool-link">Percentage Calc</a></li>
+                <li><a href="#" class="mega-tool-link">Salary Calculator</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 3: Converters -->
+            <div class="mega-column">
+              <div class="mega-title-wrapper">
+                <span class="mega-column-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                  </svg>
+                </span>
+                <span class="mega-column-title">Converters</span>
+              </div>
+              <ul class="mega-tool-list">
+                <li><a href="#" class="mega-tool-link">Unit Converter</a></li>
+                <li><a href="#" class="mega-tool-link">Currency Converter</a></li>
+                <li><a href="#" class="mega-tool-link">PDF to JPG</a></li>
+                <li><a href="#" class="mega-tool-link">Time Zone Converter</a></li>
+                <li><a href="#" class="mega-tool-link">Text to Speech</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 4: Image Tools -->
+            <div class="mega-column">
+              <div class="mega-title-wrapper">
+                <span class="mega-column-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                  </svg>
+                </span>
+                <span class="mega-column-title">Image Tools</span>
+              </div>
+              <ul class="mega-tool-list">
+                <li><a href="#" class="mega-tool-link">Background Remover</a></li>
+                <li><a href="#" class="mega-tool-link">Image Resizer</a></li>
+                <li><a href="#" class="mega-tool-link">AI Image Generator</a></li>
+                <li><a href="#" class="mega-tool-link">Face Swap Tool</a></li>
+                <li><a href="#" class="mega-tool-link">Old Photo Restore</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 5: Dev & Generators -->
+            <div class="mega-column">
+              <div class="mega-title-wrapper">
+                <span class="mega-column-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                  </svg>
+                </span>
+                <span class="mega-column-title">Dev & Generators</span>
+              </div>
+              <ul class="mega-tool-list">
+                <li><a href="#" class="mega-tool-link">JSON Formatter</a></li>
+                <li><a href="#" class="mega-tool-link">HTML Minifier</a></li>
+                <li><a href="#" class="mega-tool-link">CSS Minifier</a></li>
+                <li><a href="#" class="mega-tool-link">Password Generator</a></li>
+                <li><a href="#" class="mega-tool-link">Color Picker</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <a href="#" class="nav-link">About Us</a>
+        <a href="#" class="nav-link">Contact Us</a>
+      </nav>
+
+      <!-- Header Actions (Light/Dark mode & Mobile Trigger) -->
+      <div class="header-actions">
+        
+        <!-- Functional Light/Dark Mode Button (Sun/Moon Toggle) -->
+        <button 
+          id="theme-toggle-btn" 
+          class="action-btn theme-toggle" 
+          aria-label="Toggle visual color theme" 
+          title="Toggle Light/Dark Theme"
+        >
+          <!-- Sun Icon (shown in dark theme) -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m12-9h-2.25C19.43 12 3 12 3 12m18 0H3m14.485-7.071l-1.591 1.591m-10.12 10.12l-1.591 1.591m15.657 0l-1.591-1.591M6.343 6.343L4.752 4.752M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" />
+          </svg>
+          <!-- Moon Icon (shown in light theme) -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- Hamburger Menu Button (Mobile viewports only) -->
+        <button 
+          id="mobile-menu-btn" 
+          class="action-btn mobile-menu-trigger" 
+          aria-label="Toggle site navigation" 
+          aria-expanded="false" 
+          aria-controls="mobile-nav-drawer"
+        >
+          <!-- Menu Icon -->
+          <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <!-- Close (X) Icon -->
+          <svg class="x-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu (Collapses under header on mobile viewports) -->
+    <nav class="mobile-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <ul class="mobile-nav-list">
+        <li>
+          <a href="index.html" class="mobile-nav-link">Home</a>
+        </li>
+        <li>
+          <!-- Accordion trigger for mobile Tools -->
+          <button 
+            id="mobile-tools-trigger" 
+            class="mobile-nav-link" 
+            aria-expanded="false" 
+            aria-controls="mobile-accordion-tools"
+          >
+            Tools Catalog
+            <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          
+          <!-- Accordion expandable content -->
+          <div class="mobile-accordion-content" id="mobile-accordion-tools">
+            
+            <!-- Category 1 -->
+            <div class="mobile-category-column">
+              <div class="mobile-category-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                </svg>
+                Text Tools
+              </div>
+              <ul class="mobile-tool-sublist">
+                <li><a href="#" class="mobile-tool-link">Word Counter</a></li>
+                <li><a href="#" class="mobile-tool-link">Meta Tag Generator</a></li>
+                <li><a href="#" class="mobile-tool-link">Case Converter</a></li>
+              </ul>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="mobile-category-column">
+              <div class="mobile-category-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-3-1.5H1.5m14-14.5a3 3 0 11-6 0 3 3 0 016 0zm-3 1.5H1.5" />
+                  <rect x="3" y="11" width="18" height="10" rx="2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Calculators
+              </div>
+              <ul class="mobile-tool-sublist">
+                <li><a href="#" class="mobile-tool-link">BMI Calculator</a></li>
+                <li><a href="#" class="mobile-tool-link">EMI Loan Calculator</a></li>
+                <li><a href="#" class="mobile-tool-link">Age Calculator</a></li>
+              </ul>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="mobile-category-column">
+              <div class="mobile-category-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                Converters
+              </div>
+              <ul class="mobile-tool-sublist">
+                <li><a href="#" class="mobile-tool-link">Unit Converter</a></li>
+                <li><a href="#" class="mobile-tool-link">Currency Converter</a></li>
+                <li><a href="#" class="mobile-tool-link">PDF to JPG</a></li>
+              </ul>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="mobile-category-column">
+              <div class="mobile-category-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                Image Tools
+              </div>
+              <ul class="mobile-tool-sublist">
+                <li><a href="#" class="mobile-tool-link">Background Remover</a></li>
+                <li><a href="#" class="mobile-tool-link">Image Resizer</a></li>
+              </ul>
+            </div>
+
+            <!-- Category 5 -->
+            <div class="mobile-category-column">
+              <div class="mobile-category-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                </svg>
+                Dev & Generators
+              </div>
+              <ul class="mobile-tool-sublist">
+                <li><a href="#" class="mobile-tool-link">JSON Formatter</a></li>
+                <li><a href="#" class="mobile-tool-link">HTML Minifier</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </li>
+        <li>
+          <a href="#" class="mobile-nav-link">About Us</a>
+        </li>
+        <li>
+          <a href="#" class="mobile-nav-link">Contact Us</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <!-- ==================== END HEADER REUSABLE MARKUP ==================== -->
+
+  <!-- Showcase Area -->
+  <main class="demo-showcase">
+    
+    <div class="intro-section">
+      <h1 class="intro-title">Static <span class="demo-accent">Header</span> Workspace</h1>
+      <p class="intro-desc">A highly-optimized, semantic, and keyboard-accessible header component styled in responsive HTML5 & CSS3 variables. Perfect for light & dark vanilla static platforms.</p>
+    </div>
+
+    <!-- Interactive Code tabs -->
+    <div class="tabs-container">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="html-tab">
+          <span>&lt;/&gt;</span> HTML Markup
+        </button>
+        <button class="tab-btn" data-tab="css-tab">
+          <span>#</span> CSS Theme Styles
+        </button>
+        <button class="tab-btn" data-tab="js-tab">
+          <span>{ }</span> Vanilla Theme Logic
+        </button>
+      </div>
+
+      <!-- HTML Tab -->
+      <div id="html-tab" class="tab-content active">
+        <button class="copy-btn" onclick="copyCode('html-code', this)">Copy HTML</button>
+        <pre class="code-block"><code id="html-code">&lt;!-- Use the semantic header structure on all pages --&gt;
+&lt;header class="site-header" id="site-header"&gt;
+  &lt;div class="header-container"&gt;
+    &lt;a href="index.html" class="brand-link" aria-label="FreePrompt Home"&gt;
+      &lt;div class="brand-logo-icon"&gt;
+        &lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"&gt;
+          &lt;path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l-.813-5.096L3 15l5.096-.813L9 9l.813 5.187L15 15l-5.187.904z" /&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;span class="brand-text"&gt;Every&lt;span&gt;Tool&lt;/span&gt;&lt;/span&gt;
+    &lt;/a&gt;
+
+    &lt;nav class="desktop-nav" aria-label="Main Navigation"&gt;
+      &lt;a href="index.html" class="nav-link"&gt;Home&lt;/a&gt;
+      &lt;div class="nav-item-dropdown" id="tools-dropdown-wrapper"&gt;
+        &lt;button id="tools-menu-btn" class="nav-link" aria-haspopup="true" aria-expanded="false"&gt;
+          Tools
+          &lt;svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"&gt;
+            &lt;path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+        &lt;div class="mega-menu" id="mega-menu-content" role="region" aria-label="Tools Directory"&gt;
+          &lt;!-- Columns for category tools --&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+      </div>
+
+      <!-- CSS Tab -->
+      <div id="css-tab" class="tab-content">
+        <button class="copy-btn" onclick="copyCode('css-code', this)">Copy CSS</button>
+        <pre class="code-block"><code id="css-code">/* Theme-friendly variables */
+:root, [data-theme="light"] {
+  --color-primary: #4f46e5;
+  --bg-page: #f8fafc;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --text-main: #0f172a;
+  --border-color: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  --color-primary: #6366f1;
+  --bg-page: #090d16;
+  --bg-header: rgba(13, 18, 30, 0.85);
+  --text-main: #f8fafc;
+  --border-color: #1e293b;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(12px);
+}</code></pre>
+      </div>
+
+      <!-- JS Tab -->
+      <div id="js-tab" class="tab-content">
+        <button class="copy-btn" onclick="copyCode('js-code', this)">Copy JS</button>
+        <pre class="code-block"><code id="js-code">/**
+ * Theme & Nav Controller
+ */
+(function() {
+  // Theme Toggle Logic
+  const themeToggle = document.getElementById('theme-toggle-btn');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+})();</code></pre>
+      </div>
+    </div>
+
+    <!-- Feature Highlights -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m12-9h-2.25m-13.5 0H3m16.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="feature-title">FOUC-Proof Theme Engine</h3>
+        <p class="feature-desc">Immediate rendering on document loads. No white flashing on page routing, preserving dark modes seamlessly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H13.5V4.5H10.5V1.5ZM10.5 19.5H13.5V22.5H10.5V19.5ZM19.5 10.5H22.5V13.5H19.5V10.5ZM1.5 10.5H4.5V13.5H1.5V10.5Z" />
+            <rect x="6" y="6" width="12" height="12" rx="2" stroke-width="2" />
+          </svg>
+        </div>
+        <h3 class="feature-title">Aria-Friendly Menu</h3>
+        <p class="feature-desc">Accessible keyboard tab actions, Esc-key closes, dynamic trigger states, fully compliant with WCAG AA standard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v16.5h16.5V3.75H3.75zM12 9.75v4.5m-2.25-2.25h4.5" />
+          </svg>
+        </div>
+        <h3 class="feature-title">Responsive Accordion</h3>
+        <p class="feature-desc">Slick 5-column mega menu columns on desktop viewports, morphing to touch-optimized vertical accordions on mobile.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VANILLA NAVIGATION SCRIPTS ==================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      
+      // 1. Theme Controller Actions
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+          const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          
+          document.documentElement.setAttribute("data-theme", nextTheme);
+          localStorage.setItem("theme", nextTheme);
+        });
+      }
+
+      // 2. Mobile Hamburger Drawer Actions
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileNavDrawer = document.getElementById("mobile-nav-drawer");
+
+      if (mobileMenuBtn && mobileNavDrawer) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const isOpen = mobileMenuBtn.classList.contains("open");
+          
+          if (isOpen) {
+            mobileMenuBtn.classList.remove("open");
+            mobileNavDrawer.classList.remove("open");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          } else {
+            mobileMenuBtn.classList.add("open");
+            mobileNavDrawer.classList.add("open");
+            mobileMenuBtn.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+
+      // 3. Mobile Accordion Toggle for Tools Category
+      const mobileToolsTrigger = document.getElementById("mobile-tools-trigger");
+      const mobileAccordionTools = document.getElementById("mobile-accordion-tools");
+
+      if (mobileToolsTrigger && mobileAccordionTools) {
+        mobileToolsTrigger.addEventListener("click", function () {
+          const isExpanded = mobileToolsTrigger.getAttribute("aria-expanded") === "true";
+          
+          if (isExpanded) {
+            mobileToolsTrigger.setAttribute("aria-expanded", "false");
+            mobileAccordionTools.classList.remove("open");
+          } else {
+            mobileToolsTrigger.setAttribute("aria-expanded", "true");
+            mobileAccordionTools.classList.add("open");
+          }
+        });
+      }
+
+      // 4. Desktop Keyboard Accessibility & Click Outside triggers
+      const toolsMenuBtn = document.getElementById("tools-menu-btn");
+      const toolsWrapper = document.getElementById("tools-dropdown-wrapper");
+      const megaMenuContent = document.getElementById("mega-menu-content");
+
+      if (toolsMenuBtn && toolsWrapper && megaMenuContent) {
+        // Toggle dropdown on button click (fallback for devices)
+        toolsMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isExpanded = toolsMenuBtn.getAttribute("aria-expanded") === "true";
+          
+          // Close others if any, then toggle
+          if (isExpanded) {
+            closeMegaMenu();
+          } else {
+            openMegaMenu();
+          }
+        });
+
+        function openMegaMenu() {
+          toolsMenuBtn.setAttribute("aria-expanded", "true");
+          toolsWrapper.classList.add("active");
+        }
+
+        function closeMegaMenu() {
+          toolsMenuBtn.setAttribute("aria-expanded", "false");
+          toolsWrapper.classList.remove("active");
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function (e) {
+          if (!toolsWrapper.contains(e.target)) {
+            closeMegaMenu();
+          }
+        });
+
+        // Close on escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeMegaMenu();
+            toolsMenuBtn.focus();
+          }
+        });
+
+        // Close mega menu if focus leaves the container
+        toolsWrapper.addEventListener("focusout", function (e) {
+          setTimeout(() => {
+            if (!toolsWrapper.contains(document.activeElement)) {
+              closeMegaMenu();
+            }
+          }, 50);
+        });
+      }
+    });
+
+    // Code copy workspace tabs logic
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+    
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tabId = btn.getAttribute("data-tab");
+        
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabContents.forEach(c => c.classList.remove("active"));
+        
+        btn.classList.add("active");
+        document.getElementById(tabId).classList.add("active");
+      });
+    });
+
+    function copyCode(elementId, btn) {
+      const codeText = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = "✓ Copied!";
+        btn.style.backgroundColor = "#10b981";
+        btn.style.borderColor = "#10b981";
+        
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.backgroundColor = "";
+          btn.style.borderColor = "";
+        }, 1500);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    // 5. Scroll-based animations via Intersection Observer
+    document.addEventListener("DOMContentLoaded", function () {
+      const animateElements = document.querySelectorAll('.feature-card, .intro-section, .tabs-container');
+      animateElements.forEach(el => el.classList.add('reveal-on-scroll'));
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.08
+      };
+
+      const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target); // Animates once for performance
+          }
+        });
+      }, observerOptions);
+
+      animateElements.forEach(el => scrollObserver.observe(el));
+    });
+  </script>
+</body>
+</html>
