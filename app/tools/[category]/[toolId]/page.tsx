@@ -38,6 +38,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
+export async function generateStaticParams() {
+  const params = [];
+  
+  for (const cat of categories) {
+    const categoryTools = toolsRegistry.filter(t => t.category === cat.id);
+    for (const tool of categoryTools) {
+      params.push({
+        category: cat.id,
+        toolId: tool.id,
+      });
+    }
+  }
+  
+  return params;
+}
+
 export default async function ToolPage({ params }: PageProps) {
   // Pass the promise directly to the client component or resolve it
   const resolvedParams = await params;
